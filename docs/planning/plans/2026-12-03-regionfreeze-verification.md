@@ -5,12 +5,11 @@
 ## Gates
 | Gate | Baseline (0743cd3, scaffold) | Final |
 | --- | --- | --- |
-| `./check.sh` | `check.sh: PASS in 4s — target/RegionFreeze-1.0.0.jar (8.0K)` (0 tests) | PASS, 61 tests, 0 failures (quoted in the final commit's gate run below) |
+| `./check.sh` | `check.sh: PASS in 4s — target/RegionFreeze-1.0.0.jar (8.0K)` (0 tests) | `check.sh: PASS in 6s — target/RegionFreeze-1.0.0.jar (44K)` (61 tests, 0 failures) |
 | `./scripts/exploit-audit.sh` | `exploit-audit: 0 failure(s), 0 warning(s)` / `EXPLOIT AUDIT PASS` | `exploit-audit: 0 failure(s), 0 warning(s)` / `EXPLOIT AUDIT PASS` |
 
 Jar: `target/RegionFreeze-1.0.0.jar` (44K). Nothing shaded (only `net/samsside/**`, the three YAML files and Maven metadata).
-The jar on Testing is SHA-256 `1fb7e17388b9b41137a14acf24a1f0df4f7a157fbb73c18f60074cb72146688f`, built from fe66c86.
-Later commits only change docs and comments, plus one early return in `InteractListener`, so a rebuild gives a different hash.
+Final jar (built at 3c2859e/d1f2c76): 43549 bytes, SHA-256 `2a2ec60be17ad416828cf1e713b8a9d4ce81077ece0d030191db01d616919327`. This exact jar is the one on Testing now, so the hand-test runs the release candidate.
 
 ## Acceptance criteria
 | # | Criterion | Method | Evidence | Result |
@@ -43,8 +42,13 @@ Testing, Coral `a8e7c4b4` (UniverseSpigot 26.3, Java 25, WorldGuard 7.0.21). Loc
   - `[17:25:27] … Region flag freeze-physics set on '__global__' to 'ALLOW'.`
   - `[17:25:46] … Region flag freeze-physics removed from '__global__'.`
   - `rg info -w world __global__`: `Flags: enderman-grief: DENY, allow-shop: DENY`. Both flags were there before. No RegionFreeze flag is left set.
-- Left on Testing: `/plugins/RegionFreeze-1.0.0.jar` (1fb7e173…) and its `/plugins/RegionFreeze/` folder. The rejected first jar is backed up at
-  `.claude/testing/backups/2026-12-03_1721-pre-plugin-yml-fix/plugins/RegionFreeze-1.0.0.jar`. There was no earlier jar.
+- Third upload 17:36 (final jar, SHA `2a2ec60b…`, checked by downloading it again). One restart:
+  `[17:36:53] … [RegionFreeze] Registered WorldGuard flags: freeze-physics, freeze-interact` ·
+  `[17:37:20] … [RegionFreeze] Loaded 52 physics and 22 interact block types` ·
+  `[17:37:20] … [RegionFreeze] Enabled RegionFreeze 1.0.0`. No WARN or SEVERE from RegionFreeze.
+- Left on Testing: `/plugins/RegionFreeze-1.0.0.jar` (2a2ec60b…) and its `/plugins/RegionFreeze/` folder. No WorldGuard flag set.
+  Backups (git-ignored): `.claude/testing/backups/2026-12-03_1721-pre-plugin-yml-fix/` (rejected first jar) and
+  `.claude/testing/backups/2026-12-03_1736-pre-final-jar/` (1fb7e173… jar). There was no jar before this build.
 - Rollback: delete `/plugins/RegionFreeze-1.0.0.jar` and `/plugins/RegionFreeze/`, then restart Testing.
 
 ## Hand-test for Sam (Testing, Java client; step 9 needs Bedrock)
