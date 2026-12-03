@@ -103,7 +103,7 @@ interact:
   materials:
     - "#minecraft:trapdoors"
   # Minimum time in milliseconds between two "interact-denied" messages to the same player.
-  # A negative or non-numeric value falls back to 1000 with a warning.
+  # Must be 0 or more; a negative or non-numeric value falls back to 1000 with a warning.
   message-cooldown-ms: 1000
 
 # Log each blocked interaction to the console. Physics is never logged: it fires far too often.
@@ -114,7 +114,9 @@ Every block type in the default list exists on 26.3, so none had to be dropped.
 
 When the plugin updates and adds keys, they are merged into your existing `config.yml` and `messages.yml`
 on start or reload. Your own values are kept, and the old file is copied to `<file>.v<old version>.bak` first.
-If a file has broken YAML, a reload keeps the previous settings and tells you which file failed.
+If a file has broken YAML, a reload keeps the previous settings and tells you which file failed. At
+startup, broken YAML in either file stops RegionFreeze from enabling, so both flags stop working until the
+file is fixed and the server is restarted. Check the console after editing.
 
 ## Messages (`messages.yml`)
 
@@ -150,16 +152,19 @@ The words filled into `<flag>`, `<listed>` and `<result>` are messages too: `val
 `result-not-frozen`, `result-blocked` and `result-not-blocked`.
 
 `/regionfreeze check` shows `allow` wherever no region sets the flag, because WorldGuard reports the
-flag's default value (allow). `not set` only appears if the flag failed to register.
+flag's default value (allow). `not set` only appears if the flag is unavailable: it failed to register,
+or another plugin had already registered a flag of that name with no default.
 
 ## Notes
 
 - **Redstone still works.** A lever or a redstone signal still toggles a trapdoor in a `freeze-interact` region.
   The flag only stops players right-clicking it. Left-clicks, pressure plates and other physical actions are
   not affected either.
-- **Only the block itself is blocked, not the item in hand.** The plugin cancels the use of the clicked block
-  and leaves the held item alone. Depending on the client, eating or placing a block while aiming at a
-  blocked trapdoor may need sneaking.
+- **Wind charges can still toggle trapdoors.** A wind charge bursting next to a trapdoor isn't a right-click.
+  Deny WorldGuard's `wind-charge-burst` flag in the region if that matters.
+- **Only the click on the block is cancelled.** The plugin leaves the item in hand alone. As in vanilla,
+  right-clicking a trapdoor while holding food doesn't eat: sneak to eat while aiming at one. Paper may also
+  cancel placing a block against a blocked trapdoor. If it does, place the block against a neighbouring block.
 - **Players can still break frozen blocks** if WorldGuard lets them build there. Breaking is controlled by
   WorldGuard's own `build` and `block-break` flags.
 - **Only listed blocks are affected.** Water, fire, gravity blocks, crop growth and every block that isn't on
