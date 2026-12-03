@@ -1,7 +1,8 @@
+# Do not edit config-version: the plugin uses it to merge new keys on update.
 config-version: 1
+
 # Every player-facing message. MiniMessage (<red>, <gradient:red:blue>) and legacy & codes both work.
 # <prefix> is replaced with the "prefix" value. An empty string ("") means: send nothing.
-# Do not edit config-version: the plugin uses it to merge new keys on update.
 
 # Put in front of messages with <prefix>.
 prefix: "<gray>[<aqua>RegionFreeze</aqua>]</gray> "

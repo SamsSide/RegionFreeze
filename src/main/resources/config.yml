@@ -1,6 +1,6 @@
+# Do not edit config-version: the plugin uses it to merge new keys into this file on update while
+# keeping every value you changed.
 config-version: 1
-# RegionFreeze configuration. Do not edit config-version: the plugin uses it to merge new keys
-# into this file on update while keeping every value you changed.
 
 physics:
   # Blocks that ignore block updates (they do not pop off) where the region flag freeze-physics is

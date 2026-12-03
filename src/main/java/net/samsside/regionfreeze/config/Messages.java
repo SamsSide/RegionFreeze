@@ -38,6 +38,11 @@ public final class Messages {
         this.log = log;
     }
 
+    /** For tests: build from an in-memory map. */
+    static Messages of(Map<String, String> values, Logger log) {
+        return new Messages(new HashMap<>(values), log);
+    }
+
     public static Messages load(JavaPlugin plugin) throws IOException, InvalidConfigurationException {
         YamlConfiguration yaml = YamlFiles.loadMerged(plugin, FILE);
         Map<String, String> values = new HashMap<>();

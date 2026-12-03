@@ -8,6 +8,8 @@ import java.io.Reader;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import org.bukkit.configuration.InvalidConfigurationException;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -38,15 +40,29 @@ final class YamlFiles {
         int before = user.getInt(YamlMerger.VERSION_KEY, 0);
         YamlMerger.Result result = YamlMerger.mergeCounting(user, defaults);
         if (result.changed()) {
-            Path backup = file.toPath().resolveSibling(name + ".v" + before + ".bak");
-            if (!Files.exists(backup)) {
-                Files.copy(file.toPath(), backup);
-            }
+            backup(file.toPath(), name, before, plugin.getLogger());
             user.save(file);
-            plugin.getLogger().info("Merged " + result.added() + " new key(s) into " + name
-                    + " (config-version " + before + " -> " + user.getInt(YamlMerger.VERSION_KEY) + ")");
+            plugin.getLogger().info(mergeLog(name, result.added(), before, user.getInt(YamlMerger.VERSION_KEY)));
         }
         return user;
+    }
+
+    /** The INFO line after a merge; the version suffix only appears when the version changed. */
+    static String mergeLog(String name, int added, int from, int to) {
+        String text = "Merged " + added + " new key(s) into " + name;
+        return from == to ? text : text + " (config-version " + from + " -> " + to + ")";
+    }
+
+    /** Copies the admin's file to {@code <name>.v<before>.bak} once; a failure warns and carries on. */
+    static void backup(Path file, String name, int before, Logger log) {
+        Path backup = file.resolveSibling(name + ".v" + before + ".bak");
+        try {
+            if (!Files.exists(backup)) {
+                Files.copy(file, backup);
+            }
+        } catch (IOException e) {
+            log.log(Level.WARNING, "Could not back up " + name + " to " + backup + "; continuing without it", e);
+        }
     }
 
     static YamlConfiguration bundled(JavaPlugin plugin, String name)

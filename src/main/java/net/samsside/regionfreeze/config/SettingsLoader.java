@@ -29,17 +29,25 @@ public final class SettingsLoader {
         Set<Material> physics = parseMaterials(yaml, "physics.materials", log);
         Set<Material> interact = parseMaterials(yaml, "interact.materials", log);
 
-        long cooldown = yaml.getLong("interact.message-cooldown-ms", DEFAULT_COOLDOWN_MS);
-        if (cooldown < 0) {
-            log.warning("interact.message-cooldown-ms must be >= 0 — using 1000");
-            cooldown = DEFAULT_COOLDOWN_MS;
-        }
+        long cooldown = cooldown(yaml.get("interact.message-cooldown-ms"), log);
         boolean debug = yaml.getBoolean("debug", false);
 
         Settings settings = new Settings(physics, interact, cooldown, debug);
         log.info("Loaded " + settings.physicsMaterials().size() + " physics and "
                 + settings.interactMaterials().size() + " interact block types");
         return settings;
+    }
+
+    /** A missing value is the default; a negative or non-numeric one warns and uses the default. */
+    static long cooldown(Object value, Logger log) {
+        if (value == null) {
+            return DEFAULT_COOLDOWN_MS;
+        }
+        if (value instanceof Number number && number.longValue() >= 0) {
+            return number.longValue();
+        }
+        log.warning("interact.message-cooldown-ms must be >= 0 — using 1000");
+        return DEFAULT_COOLDOWN_MS;
     }
 
     private static Set<Material> parseMaterials(YamlConfiguration yaml, String path, Logger log) {

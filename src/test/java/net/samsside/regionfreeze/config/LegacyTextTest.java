@@ -23,4 +23,16 @@ class LegacyTextTest {
         assertEquals("a &z b &", LegacyText.toMiniMessage("a &z b &"));
         assertEquals("&#12345", LegacyText.toMiniMessage("&#12345"));
     }
+
+    @Test
+    void colourCodeClosesOpenDecorations() {
+        assertEquals("<red><bold>WARNING <!bold><gray>rest", LegacyText.toMiniMessage("&c&lWARNING &7rest"));
+        assertEquals("<bold><italic>x<reset>y<green>z", LegacyText.toMiniMessage("&l&ox&ry&az"));
+    }
+
+    @Test
+    void lessThanOnlyStartsATagBeforeATagCharacter() {
+        assertEquals("<green>HP < 5 <red>-> low", LegacyText.toMiniMessage("&aHP < 5 &c-> low"));
+        assertEquals("<gray>a<b>c</b>", LegacyText.toMiniMessage("&7a<b>c</b>"));
+    }
 }
