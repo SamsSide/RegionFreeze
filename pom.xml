@@ -21,7 +21,10 @@
             <id>papermc</id>
             <url>https://repo.papermc.io/repository/maven-public/</url>
         </repository>
-        <!-- Add only the repositories the spec's integrations need (PlaceholderAPI, FancyPlugins…). -->
+        <repository>
+            <id>enginehub</id>
+            <url>https://maven.enginehub.org/repo/</url>
+        </repository>
     </repositories>
 
     <dependencies>
@@ -30,6 +33,17 @@
             <artifactId>paper-api</artifactId>
             <version>26.3.build.258-stable</version>
             <scope>provided</scope>
+        </dependency>
+        <!-- WorldGuard 7.0.19 (hard depend). Provided, never shaded. Paper/Bukkit come from paper-api above. -->
+        <dependency>
+            <groupId>com.sk89q.worldguard</groupId>
+            <artifactId>worldguard-bukkit</artifactId>
+            <version>7.0.19</version>
+            <scope>provided</scope>
+            <exclusions>
+                <exclusion><groupId>org.bukkit</groupId><artifactId>*</artifactId></exclusion>
+                <exclusion><groupId>io.papermc.paper</groupId><artifactId>*</artifactId></exclusion>
+            </exclusions>
         </dependency>
         <!-- Unit tests only. Never shaded into the final jar. -->
         <dependency>
