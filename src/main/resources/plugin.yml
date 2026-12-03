@@ -9,7 +9,8 @@ depend: [WorldGuard]
 commands:
   regionfreeze:
     description: RegionFreeze commands.
-    usage: /regionfreeze <reload>
+    usage: /regionfreeze [reload|check]
+    aliases: [rfreeze]
     permission: regionfreeze.use
 
 permissions:
@@ -17,5 +18,11 @@ permissions:
     description: Use /regionfreeze.
     default: op
   regionfreeze.reload:
-    description: Reload config.yml, messages.yml and storage.
+    description: Reload config.yml and messages.yml.
+    default: op
+  regionfreeze.check:
+    description: Check the block you are looking at.
+    default: op
+  regionfreeze.bypass:
+    description: Use blocks blocked by freeze-interact.
     default: op
