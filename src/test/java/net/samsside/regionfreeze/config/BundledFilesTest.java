@@ -34,6 +34,16 @@ class BundledFilesTest {
     }
 
     @Test
+    void pluginYmlParsesAndDeclaresTheEntryPoint() throws Exception {
+        // An unquoted ": " in the description made Paper reject the jar on Testing (2026-12-03).
+        YamlConfiguration p = bundled("plugin.yml");
+        assertEquals("RegionFreeze", p.getString("name"));
+        assertEquals("net.samsside.regionfreeze.RegionFreeze", p.getString("main"));
+        assertTrue(p.getString("description", "").contains("freeze block updates"));
+        assertTrue(p.getStringList("depend").contains("WorldGuard"));
+    }
+
+    @Test
     void messagesHaveEveryKey() throws Exception {
         YamlConfiguration m = bundled("messages.yml");
         assertEquals(1, m.getInt("config-version"));

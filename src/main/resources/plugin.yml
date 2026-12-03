@@ -3,7 +3,7 @@ version: '${project.version}'
 main: net.samsside.regionfreeze.RegionFreeze
 api-version: '26.3'
 author: SamsSide
-description: A utility plugin for servers and server administrators: freeze block updates and block clicks inside WorldGuard regions.
+description: 'A utility plugin for servers and server administrators: freeze block updates and block clicks inside WorldGuard regions.'
 depend: [WorldGuard]
 
 commands:
