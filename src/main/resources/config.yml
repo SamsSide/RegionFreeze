@@ -29,7 +29,7 @@ interact:
   materials:
     - "#minecraft:trapdoors"
   # Minimum time in milliseconds between two "interact-denied" messages to the same player.
-  # Must be 0 or more; a negative value falls back to 1000.
+  # Must be 0 or more; a negative or non-numeric value falls back to 1000 with a warning.
   message-cooldown-ms: 1000
 
 # Log each cancelled interaction to the console (not physics: that is far too frequent).

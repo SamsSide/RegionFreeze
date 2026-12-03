@@ -6,6 +6,9 @@ public enum FlagState {
     DENY,
     /** The flag is explicitly allowed here. */
     ALLOW,
-    /** No region sets the flag (or the flag is unavailable): vanilla behaviour. */
+    /**
+     * The flag is unavailable (failed to register), or a reused StateFlag from another plugin has no
+     * default. Our own flags default to ALLOW, so WorldGuard returns ALLOW where no region sets them.
+     */
     UNSET
 }

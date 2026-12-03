@@ -22,7 +22,8 @@ import org.bukkit.event.player.PlayerQuitEvent;
 
 /**
  * Blocks right-clicking listed blocks inside regions where freeze-interact is deny. Only the block
- * use is denied; the item in hand still works (eat, place against the block).
+ * use is cancelled; {@code useItemInHand} is left as it was. Eating needs sneaking, as in vanilla,
+ * and placing against a blocked block may be cancelled by Paper.
  */
 public final class InteractListener implements Listener {
 
@@ -43,6 +44,9 @@ public final class InteractListener implements Listener {
 
     @EventHandler(priority = EventPriority.NORMAL)
     public void onInteract(PlayerInteractEvent e) {
+        if (e.getAction() != Action.RIGHT_CLICK_BLOCK) {
+            return;
+        }
         Block block = e.getClickedBlock();
         if (block == null) {
             return;
@@ -50,7 +54,7 @@ public final class InteractListener implements Listener {
         Settings snapshot = settings.get();
         Player player = e.getPlayer();
         Decision decision = guard.decide(player.getUniqueId(),
-                e.getAction() == Action.RIGHT_CLICK_BLOCK,
+                true,
                 e.useInteractedBlock() == Event.Result.DENY,
                 block.getType(), snapshot.interactMaterials(),
                 player.hasPermission(Permissions.BYPASS),
