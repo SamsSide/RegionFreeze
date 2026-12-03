@@ -1,3 +1,36 @@
+config-version: 1
 # RegionFreeze configuration. Do not edit config-version: the plugin uses it to merge new keys
 # into this file on update while keeping every value you changed.
-config-version: 1
+
+physics:
+  # Blocks that ignore block updates (they do not pop off) where the region flag freeze-physics is
+  # deny. A plain block name (SHORT_GRASS, case-insensitive, minecraft: optional) or a block tag
+  # such as "#minecraft:flowers". An unknown name or tag is skipped with a warning in the console.
+  materials:
+    - "SHORT_GRASS"
+    - "TALL_GRASS"
+    - "FERN"
+    - "LARGE_FERN"
+    - "SWEET_BERRY_BUSH"
+    - "DEAD_BUSH"
+    - "BUSH"
+    - "FIREFLY_BUSH"
+    - "SHORT_DRY_GRASS"
+    - "TALL_DRY_GRASS"
+    - "LEAF_LITTER"
+    - "PINK_PETALS"
+    - "WILDFLOWERS"
+    - "#minecraft:flowers"
+    - "#minecraft:saplings"
+
+interact:
+  # Blocks players cannot right-click where the region flag freeze-interact is deny. Same format as
+  # physics.materials. Players with regionfreeze.bypass are never blocked.
+  materials:
+    - "#minecraft:trapdoors"
+  # Minimum time in milliseconds between two "interact-denied" messages to the same player.
+  # Must be 0 or more; a negative value falls back to 1000.
+  message-cooldown-ms: 1000
+
+# Log each cancelled interaction to the console (not physics: that is far too frequent).
+debug: false

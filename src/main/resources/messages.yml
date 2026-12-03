@@ -1,8 +1,47 @@
-# Every player-facing message. MiniMessage (<red>, <gradient:...>) and legacy & codes both work.
-# Do not edit config-version: the plugin uses it to merge new keys on update.
 config-version: 1
-prefix: "<gray>[<gold>RegionFreeze</gold>]</gray> "
+# Every player-facing message. MiniMessage (<red>, <gradient:red:blue>) and legacy & codes both work.
+# <prefix> is replaced with the "prefix" value. An empty string ("") means: send nothing.
+# Do not edit config-version: the plugin uses it to merge new keys on update.
+
+# Put in front of messages with <prefix>.
+prefix: "<gray>[<aqua>RegionFreeze</aqua>]</gray> "
+# Sent when a command is used without its permission.
 no-permission: "<prefix><red>You don't have permission to do that."
-reload-success: "<prefix><green>Reloaded config, messages and storage."
-reload-failed: "<prefix><red>Reload failed: <error>. The previous settings are still active."
-usage: "<prefix><gray>Usage: <usage>"
+# Sent for an unknown /regionfreeze sub-command.
+unknown-subcommand: "<prefix><red>Unknown sub-command. Use <white>/regionfreeze</white>."
+# First line of the command list.
+help-header: "<prefix><white>Commands:"
+# Help line for /regionfreeze reload.
+help-reload: "<gray>/regionfreeze reload <dark_gray>- <white>reload config and messages"
+# Help line for /regionfreeze check.
+help-check: "<gray>/regionfreeze check <dark_gray>- <white>check the block you are looking at"
+# After a successful reload. Placeholders: <physics> and <interact> (how many block types loaded).
+reload-success: "<prefix><green>Reloaded. <white><physics></white> physics and <white><interact></white> interact block types loaded."
+# When a reload fails and the old settings stay. Placeholder: <error>.
+reload-failed: "<prefix><red>Reload failed: <white><error></white>. The previous settings are still in use."
+# A console tried a player-only command.
+player-only: "<prefix><red>Only players can use this."
+# /regionfreeze check with no block in range.
+check-no-block: "<prefix><red>Look at a block within 8 blocks."
+# First line of the check result. Placeholders: <block>, <x>, <y>, <z>.
+check-header: "<prefix><white><block></white> at <gray><x>, <y>, <z></gray>"
+# Physics line of the check result. Placeholders: <flag> (deny/allow/not set), <listed> (yes/no),
+# <result> (frozen / not frozen).
+check-physics: "<gray>freeze-physics: <white><flag></white>, on the list: <white><listed></white> → <result>"
+# Interact line of the check result. Same placeholders; <result> is blocked / not blocked.
+check-interact: "<gray>freeze-interact: <white><flag></white>, on the list: <white><listed></white> → <result>"
+# Only sent when the sender has regionfreeze.bypass.
+check-bypass: "<gray>You have <white>regionfreeze.bypass</white>, so you can still use it."
+# Sent to the ACTION BAR when a player is stopped from using a frozen block.
+interact-denied: "<red>You can't use that here."
+
+# Words used for the <flag>, <listed> and <result> placeholders of the check messages.
+value-deny: "deny"
+value-allow: "allow"
+value-unset: "not set"
+value-yes: "yes"
+value-no: "no"
+result-frozen: "<green>frozen"
+result-not-frozen: "<red>not frozen"
+result-blocked: "<green>blocked"
+result-not-blocked: "<red>not blocked"
