@@ -1,0 +1,8 @@
+# Every player-facing message. MiniMessage (<red>, <gradient:...>) and legacy & codes both work.
+# Do not edit config-version: the plugin uses it to merge new keys on update.
+config-version: 1
+prefix: "<gray>[<gold>RegionFreeze</gold>]</gray> "
+no-permission: "<prefix><red>You don't have permission to do that."
+reload-success: "<prefix><green>Reloaded config, messages and storage."
+reload-failed: "<prefix><red>Reload failed: <error>. The previous settings are still active."
+usage: "<prefix><gray>Usage: <usage>"

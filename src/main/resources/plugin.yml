@@ -1,0 +1,21 @@
+name: RegionFreeze
+version: '${project.version}'
+main: net.samsside.regionfreeze.RegionFreeze
+api-version: '26.3'
+author: SamsSide
+description: A utility plugin for servers and server administrators: freeze block updates and block clicks inside WorldGuard regions.
+softdepend: []
+
+commands:
+  regionfreeze:
+    description: RegionFreeze commands.
+    usage: /regionfreeze <reload>
+    permission: regionfreeze.use
+
+permissions:
+  regionfreeze.use:
+    description: Use /regionfreeze.
+    default: op
+  regionfreeze.reload:
+    description: Reload config.yml, messages.yml and storage.
+    default: op
