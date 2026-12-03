@@ -3,6 +3,7 @@ package net.samsside.regionfreeze.listener;
 import java.util.UUID;
 import java.util.function.Supplier;
 import java.util.logging.Logger;
+import net.samsside.regionfreeze.command.Permissions;
 import net.samsside.regionfreeze.config.Messages;
 import net.samsside.regionfreeze.config.Settings;
 import net.samsside.regionfreeze.flag.FlagQuery;
@@ -24,8 +25,6 @@ import org.bukkit.event.player.PlayerQuitEvent;
  * use is denied; the item in hand still works (eat, place against the block).
  */
 public final class InteractListener implements Listener {
-
-    private static final String BYPASS = "regionfreeze.bypass";
 
     private final Supplier<Settings> settings;
     private final FlagQuery query;
@@ -54,7 +53,7 @@ public final class InteractListener implements Listener {
                 e.getAction() == Action.RIGHT_CLICK_BLOCK,
                 e.useInteractedBlock() == Event.Result.DENY,
                 block.getType(), snapshot.interactMaterials(),
-                player.hasPermission(BYPASS),
+                player.hasPermission(Permissions.BYPASS),
                 () -> query.interactAt(block.getLocation()),
                 snapshot.messageCooldownMs());
         if (decision == Decision.ALLOW) {

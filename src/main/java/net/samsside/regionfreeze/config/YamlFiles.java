@@ -34,7 +34,7 @@ final class YamlFiles {
 
         YamlConfiguration user = new YamlConfiguration();
         user.options().parseComments(true);
-        user.load(file);
+        parse(user, file, name);
 
         YamlConfiguration defaults = bundled(plugin, name);
         int before = user.getInt(YamlMerger.VERSION_KEY, 0);
@@ -45,6 +45,18 @@ final class YamlFiles {
             plugin.getLogger().info(mergeLog(name, result.added(), before, user.getInt(YamlMerger.VERSION_KEY)));
         }
         return user;
+    }
+
+    /** Loads {@code file} into {@code target}; any failure is rethrown with the file name in front. */
+    static void parse(YamlConfiguration target, File file, String name)
+            throws IOException, InvalidConfigurationException {
+        try {
+            target.load(file);
+        } catch (InvalidConfigurationException e) {
+            throw new InvalidConfigurationException(name + ": " + e.getMessage(), e);
+        } catch (IOException e) {
+            throw new IOException(name + ": " + e.getMessage(), e);
+        }
     }
 
     /** The INFO line after a merge; the version suffix only appears when the version changed. */

@@ -38,8 +38,8 @@ public final class Messages {
         this.log = log;
     }
 
-    /** For tests: build from an in-memory map. */
-    static Messages of(Map<String, String> values, Logger log) {
+    /** Builds from an in-memory map; for tests (also those in other packages). */
+    public static Messages of(Map<String, String> values, Logger log) {
         return new Messages(new HashMap<>(values), log);
     }
 
@@ -68,11 +68,6 @@ public final class Messages {
 
     public Component render(String key, TagResolver... extra) {
         return renderRaw(raw(key), extra);
-    }
-
-    /** A pre-rendered fragment for use as a parsed placeholder, e.g. the {@code <result>} words. */
-    public TagResolver fragment(String placeholder, String key) {
-        return Placeholder.parsed(placeholder, LegacyText.toMiniMessage(raw(key)));
     }
 
     public void send(CommandSender to, String key, TagResolver... extra) {

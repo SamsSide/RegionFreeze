@@ -50,7 +50,9 @@ public final class RegionFreeze extends JavaPlugin {
         }
 
         PluginCommand command = getCommand("regionfreeze");
-        if (command != null) {
+        if (command == null) {
+            getLogger().severe("Command 'regionfreeze' missing from plugin.yml; /regionfreeze is unavailable");
+        } else {
             RegionFreezeCommand handler = new RegionFreezeCommand(this, query, () -> settings, () -> messages,
                     (newSettings, newMessages) -> {
                         settings = newSettings;

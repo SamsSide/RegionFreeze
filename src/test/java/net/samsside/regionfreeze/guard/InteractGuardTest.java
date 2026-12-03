@@ -95,4 +95,12 @@ class InteractGuardTest {
         guard.forget(player);
         assertEquals(Decision.DENY_NOTIFY, plainDenyClick());
     }
+
+    @Test
+    void zeroCooldownNotifiesEveryClickEvenAtTheSameClockValue() {
+        assertEquals(Decision.DENY_NOTIFY,
+                guard.decide(player, true, false, "oak_trapdoor", LISTED, false, flag(FlagState.DENY), 0));
+        assertEquals(Decision.DENY_NOTIFY,
+                guard.decide(player, true, false, "oak_trapdoor", LISTED, false, flag(FlagState.DENY), 0));
+    }
 }

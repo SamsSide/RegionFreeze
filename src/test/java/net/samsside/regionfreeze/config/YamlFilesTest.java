@@ -3,6 +3,7 @@ package net.samsside.regionfreeze.config;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.InputStreamReader;
@@ -16,6 +17,7 @@ import java.util.logging.Handler;
 import java.util.logging.Level;
 import java.util.logging.LogRecord;
 import java.util.logging.Logger;
+import org.bukkit.configuration.InvalidConfigurationException;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -82,5 +84,22 @@ class YamlFilesTest {
                 assertTrue(String.join(" ", comments).contains("Do not edit config-version"), name);
             }
         }
+    }
+
+    @Test
+    void parseFailureNamesTheFile(@TempDir Path dir) throws Exception {
+        Path file = dir.resolve("messages.yml");
+        Files.writeString(file, "key: [unclosed\n  - : :\n");
+        InvalidConfigurationException e = assertThrows(InvalidConfigurationException.class,
+                () -> YamlFiles.parse(new YamlConfiguration(), file.toFile(), "messages.yml"));
+        assertTrue(e.getMessage().startsWith("messages.yml: "), e.getMessage());
+    }
+
+    @Test
+    void readFailureNamesTheFile(@TempDir Path dir) {
+        Path missing = dir.resolve("config.yml");
+        java.io.IOException e = assertThrows(java.io.IOException.class,
+                () -> YamlFiles.parse(new YamlConfiguration(), missing.toFile(), "config.yml"));
+        assertTrue(e.getMessage().startsWith("config.yml: "), e.getMessage());
     }
 }
